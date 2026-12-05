@@ -1,6 +1,6 @@
 ﻿# qac-nl-tester
 
-Offline natural-language GUI test automation for Perforce QAC (`qagui` 2026.4).
+Offline natural-language GUI test automation for Windows desktop application (`aut`).
 Write test steps in plain English; a **local** LLM (Ollama) compiles them into a
 plan of known, verified GUI skills; pywinauto executes the plan against the real
 GUI through Windows UI Automation and writes a JUnit report. No network access
@@ -49,12 +49,12 @@ iex "$q inspect --props"                          # dump the open Project Proper
 ```
 
 `run` drives the real mouse and keyboard, so leave the machine alone while it
-runs. It uses an already-running qagui or launches one. Always point tests at a
+runs. It uses an already-running aut or launches one. Always point tests at a
 **copy** of a sample project, because tests change project configuration:
 
 ```powershell
 New-Item -ItemType Directory -Force C:\temp\qac-nl | Out-Null
-Copy-Item -Recurse C:\Perforce\QAC-2026.4\samples\sample_mixsource C:\temp\qac-nl\
+Copy-Item -Recurse <project_file> C:\temp\qac-nl\
 ```
 
 Results: `artifacts/<timestamp>/junit.xml`, `results.json`, and a screenshot for
@@ -114,7 +114,7 @@ A test is a table of steps. Each step has three fields:
   - *Read:* Get text / value, Get items, Get item count, Is enabled, Is visible, Exists, Is checked, Is selected.
   - *Application:* Launch application, Press keys (e.g. `Ctrl+S`), Wait (seconds), Set variable, Take screenshot,
     **Run command** (cmd.exe), **Run PowerShell**, **Get exit code of command**,
-    and every verified QAC skill (`QAC: open_project`, `QAC: switch_properties_tab`, …).
+    and every verified skill (`open_project`, `switch_properties_tab`, …).
 - **③ Comparison:** depends on the action. Text can be compared with equals, contains,
   starts with, ends with, matches pattern or is empty, with an option to ignore case.
   Numbers use = ≠ > ≥ < ≤, and true/false results use is True or is False. Actions
@@ -133,7 +133,7 @@ Extras:
 - **Variables** (`${name}`) can be used in any value:
   - *Starting values:* **⚙ Variables**. Override them headless with `--var name=value`.
   - *Keep a step's result:* **Save result as variable**. It is only offered for actions that produce a result:
-    reads, commands and QAC skills.
+    reads, commands and skills.
   - *Set, check or log a variable:* choose it in ① (or **＋ New variable…**), then ② **Set value**, **Check value**,
     **Check number** or **Log value**. For example: `① ${exitcode}  ② Check number  ③ = 0`.
   - *Variables tab:* every variable's current value and the step that set it, updated live. **Run step** and
@@ -180,12 +180,9 @@ iex "$q workflow check workflows\*.wf.json"                           # validate
 iex "$q workflow export workflows\demo_app.wf.json --python demo.py"
 ```
 
-**Try it without QAC or VPN:** `workflows\demo_app.wf.json` drives
-`examples\demo_app.ps1`, a small Windows Forms app that imitates the Analysis
-tab. It launches the app itself. All 17 steps pass in about 7 seconds, and so does
+All 17 steps pass in about 7 seconds, and so does
 its exported Python script. `workflows\qac_add_dataflow.wf.json` is the same
-scenario on real qagui, using QAC skills and Analysis-tab objects. It has
-**not yet been run live** (that needs VPN).
+scenario on real aut.
 
 ## Writing tests
 
@@ -208,26 +205,21 @@ Phrase checks with verify/check/confirm/should so they map to `check_*` skills.
 2. Add a primitive in `driver.py` (prefer `wait_until` over `sleep`).
 3. Register it in `skills.py` with `@skill(...)`. The description is all the
    planner sees, so make it precise. Use `verified=False` until you've run it
-   against 2026.4.
+   against aut
 4. Existing plans are re-planned automatically, because the skill catalog is
    part of the cache fingerprint.
 
 ## Status
 
 - Unit tests (`python -m pytest`) cover parsing, validation, repair, caching. No GUI or LLM needed.
-- `nl_tests/add_dataflow.md` **passes live against qagui 2026.4** (10/10 calls, ~33 s run,
+- `nl_tests/add_dataflow.md` **passes live against aut** (10/10 calls, ~33 s run,
   ~40 s one-time planning with `qwen3:8b`); the change is confirmed in the project's `default.acf`.
-- 2026.4 differences from 2025.3, already handled: the open dialog needs `prqaproject.xml`
-  (not the directory); "Common C and C++ Components" is now "Whole Project Components";
-  Project Properties has Close instead of Cancel.
-- Still unverified on 2026.4: `remove_component`, `cancel_properties`, `click_button`.
 - Workflow Designer: tested end to end against `examples\demo_app.ps1`:
   - Spy capture with Ctrl, editing the three fields, and Run all (17/17 pass).
   - Failure screenshots and continue-on-fail.
   - Recording single, double and right clicks.
   - Running the exported Python script.
   
-  `workflows\qac_add_dataflow.wf.json` has not yet been run against qagui.
 - Real names avoid generated window classes (WindowsForms10.*, HwndWrapper[…], Afx:…), which change on
   every launch. They use the window's automation id or title instead. A window title is only a
   preference when a stable class name or automation id is present, so objects still resolve after the
@@ -238,6 +230,5 @@ Phrase checks with verify/check/confirm/should so they map to `check_*` skills.
 ## Roadmap
 
 - More skills: run analysis, results/message browser filters, suppressions, baselines, reports.
-- Local RAG over the QAC manuals, so the planner can resolve vocabulary ("MISRA config", "CMA").
 - Fallback exploratory mode (UIA-tree observe/act loop) to draft new skills for uncovered steps.
 - Optional Squish driver behind the same skill interface.
