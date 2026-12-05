@@ -1,0 +1,163 @@
+{
+  "format": "qac-nl-workflow/1",
+  "name": "QAC: add dataflow to the toolchain",
+  "variables": {
+    "project": "C:\\temp\\qac-nl\\sample_mixsource"
+  },
+  "objects": {
+    "MainWindow.Active_Components_List": {
+      "window": {
+        "class_name": "PRQA::UI::GUI::Workplace::MainWindow",
+        "control_type": "Window"
+      },
+      "auto_id": "PRQA::UI::GUI::System::Application.PropertiesDialog.tabWidget.qt_tabwidget_stackedwidget.QWidget.AnalysisView.toolchainsValidator.selectedComponentsListWidget",
+      "control_type": "List"
+    },
+    "MainWindow.Add_Component_Button": {
+      "window": {
+        "class_name": "PRQA::UI::GUI::Workplace::MainWindow",
+        "control_type": "Window"
+      },
+      "auto_id": "PRQA::UI::GUI::System::Application.PropertiesDialog.tabWidget.qt_tabwidget_stackedwidget.QWidget.AnalysisView.addComponentToToolchainButton",
+      "control_type": "Button"
+    },
+    "MainWindow.Available_Components_List": {
+      "window": {
+        "class_name": "PRQA::UI::GUI::Workplace::MainWindow",
+        "control_type": "Window"
+      },
+      "auto_id": "PRQA::UI::GUI::System::Application.PropertiesDialog.tabWidget.qt_tabwidget_stackedwidget.QWidget.AnalysisView.availableComponentsListWidget",
+      "control_type": "List"
+    },
+    "MainWindow.Toolchain_ComboBox": {
+      "window": {
+        "class_name": "PRQA::UI::GUI::Workplace::MainWindow",
+        "control_type": "Window"
+      },
+      "auto_id": "PRQA::UI::GUI::System::Application.PropertiesDialog.tabWidget.qt_tabwidget_stackedwidget.QWidget.AnalysisView.sourceLanguageToolchainComboBox",
+      "control_type": "ComboBox"
+    }
+  },
+  "steps": [
+    {
+      "object": "(Application)",
+      "action": "QAC: launch_qagui",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 60,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "(Application)",
+      "action": "QAC: open_project",
+      "op": "",
+      "value": "${project}",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 60,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "(Application)",
+      "action": "QAC: open_project_properties",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "(Application)",
+      "action": "QAC: switch_properties_tab",
+      "op": "",
+      "value": "Analysis",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "MainWindow.Toolchain_ComboBox",
+      "action": "Select",
+      "op": "",
+      "value": "Whole Project Components",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "MainWindow.Available_Components_List",
+      "action": "Get items",
+      "op": "contains",
+      "value": "dataflow",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "MainWindow.Available_Components_List",
+      "action": "Select",
+      "op": "",
+      "value": "dataflow",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "MainWindow.Add_Component_Button",
+      "action": "Click",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "MainWindow.Active_Components_List",
+      "action": "Get items",
+      "op": "contains",
+      "value": "dataflow",
+      "ignore_case": false,
+      "store_as": "active",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "(Application)",
+      "action": "QAC: save_properties",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    }
+  ]
+}

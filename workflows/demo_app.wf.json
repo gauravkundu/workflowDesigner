@@ -1,0 +1,293 @@
+{
+  "format": "qac-nl-workflow/1",
+  "name": "Demo app: add dataflow and save",
+  "variables": {
+    "project": "sample_mixsource"
+  },
+  "objects": {
+    "DemoForm": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      }
+    },
+    "DemoForm.Active_Components_List": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "activeList",
+      "control_type": "List"
+    },
+    "DemoForm.Add_component_Button": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "addComponentButton",
+      "control_type": "Button"
+    },
+    "DemoForm.Available_Components_List": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "availableList",
+      "control_type": "List"
+    },
+    "DemoForm.Close_Button": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "closeButton",
+      "control_type": "Button"
+    },
+    "DemoForm.Project_name_Edit": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "projectNameBox",
+      "control_type": "Edit"
+    },
+    "DemoForm.Rebuild_after_saving_CheckBox": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "rebuildCheck",
+      "control_type": "CheckBox"
+    },
+    "DemoForm.Save_Button": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "saveButton",
+      "control_type": "Button"
+    },
+    "DemoForm.Status_Text": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "statusLabel",
+      "control_type": "Text"
+    },
+    "DemoForm.Toolchain_ComboBox": {
+      "window": {
+        "control_type": "Window",
+        "auto_id": "DemoForm"
+      },
+      "auto_id": "toolchainCombo",
+      "control_type": "ComboBox"
+    }
+  },
+  "steps": [
+    {
+      "object": "(Application)",
+      "action": "Launch application",
+      "op": "",
+      "value": "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File examples\\demo_app.ps1",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "Start the demo app"
+    },
+    {
+      "object": "DemoForm.Save_Button",
+      "action": "Is enabled",
+      "op": "false",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 30,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "Save is disabled until a name is typed"
+    },
+    {
+      "object": "DemoForm.Project_name_Edit",
+      "action": "Type text",
+      "op": "",
+      "value": "${project}",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Save_Button",
+      "action": "Is enabled",
+      "op": "true",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Toolchain_ComboBox",
+      "action": "Select",
+      "op": "",
+      "value": "Whole Project Components",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Toolchain_ComboBox",
+      "action": "Get text / value",
+      "op": "equals",
+      "value": "Whole Project Components",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Available_Components_List",
+      "action": "Get items",
+      "op": "contains",
+      "value": "dataflow",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Available_Components_List",
+      "action": "Select",
+      "op": "",
+      "value": "dataflow",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Add_component_Button",
+      "action": "Click",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Active_Components_List",
+      "action": "Get items",
+      "op": "contains",
+      "value": "dataflow",
+      "ignore_case": false,
+      "store_as": "active",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Active_Components_List",
+      "action": "Get item count",
+      "op": "eq",
+      "value": "2",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Rebuild_after_saving_CheckBox",
+      "action": "Check",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Rebuild_after_saving_CheckBox",
+      "action": "Is checked",
+      "op": "true",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Save_Button",
+      "action": "Click",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Status_Text",
+      "action": "Get text / value",
+      "op": "equals",
+      "value": "Saved ${project} with 2 components",
+      "ignore_case": false,
+      "store_as": "status",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm.Close_Button",
+      "action": "Click",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "object": "DemoForm",
+      "action": "Click",
+      "op": "false",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 5,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "The app window has closed"
+    }
+  ]
+}

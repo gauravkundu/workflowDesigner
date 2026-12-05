@@ -1,0 +1,21 @@
+# Everything here runs locally; nothing calls out to the network except the
+# local Ollama server on 127.0.0.1.
+
+[qac]
+qagui = 'C:\Perforce\QAC-2026.4\common\bin\qagui.exe'
+# Seconds to wait for the main window after launching qagui.
+startup_timeout = 60
+
+[llm]
+# Ollama endpoint and model. Pull the model once while online:
+#   ollama pull qwen3:8b
+host = "http://127.0.0.1:11434"
+model = "qwen3:8b"
+temperature = 0.0
+# How many times the planner may retry after producing an invalid plan.
+max_repairs = 2
+timeout = 300
+
+[run]
+artifacts_dir = "artifacts"
+plans_dir = "plans"

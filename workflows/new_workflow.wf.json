@@ -1,0 +1,159 @@
+{
+  "format": "qac-nl-workflow/1",
+  "name": "New workflow",
+  "variables": {
+    "app": "C:\\Perforce\\QAC-2026.4\\common\\bin\\qagui.exe",
+    "sample": "dataflow",
+    "test": "test",
+    "demo": "demo"
+  },
+  "objects": {
+    "LocalGUISettingsDialog": {
+      "window": {
+        "control_type": "Window",
+        "class_name": "PRQA::UI::GUI::Dialogs::LocalGUISettingsDialog"
+      }
+    },
+    "LocalGUISettingsDialog.Save_Button": {
+      "window": {
+        "control_type": "Window",
+        "class_name": "PRQA::UI::GUI::Dialogs::LocalGUISettingsDialog"
+      },
+      "title": "Save",
+      "control_type": "Button"
+    },
+    "MainWindow.sample_inspect_c_ListItem_2": {
+      "window": {
+        "control_type": "Window",
+        "class_name": "PRQA::UI::GUI::Workplace::MainWindow",
+        "title": "Perforce QAC Source Code Analysis 2026.4"
+      },
+      "title": "sample_inspect_c",
+      "control_type": "ListItem"
+    },
+    "Window": {
+      "window": {
+        "control_type": "Window"
+      }
+    }
+  },
+  "steps": [
+    {
+      "object": "(Function)",
+      "action": "",
+      "op": "",
+      "value": "${app}",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 20.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "MainWindow.sample_inspect_c_ListItem_2",
+      "action": "Double-click",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "(Function)",
+      "action": "Call: openGuiSettings",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "LocalGUISettingsDialog",
+      "action": "Exists",
+      "op": "true",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "LocalGUISettingsDialog.Save_Button",
+      "action": "Is enabled",
+      "op": "false",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "${status}",
+      "action": "Log value",
+      "op": "eq",
+      "value": "echo %errorlevel%",
+      "ignore_case": false,
+      "store_as": "exitcode",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "${op}",
+      "action": "Set value",
+      "op": "",
+      "value": "echo %errorlevel%",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": false,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "(Function)",
+      "action": "",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "Window",
+      "action": "Get text / value",
+      "op": "equals",
+      "value": "echo %errorlevel%",
+      "ignore_case": true,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    }
+  ]
+}

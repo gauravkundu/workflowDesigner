@@ -1,0 +1,103 @@
+{
+  "ApplicationFrameWindow.Clear_Button": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "ApplicationFrameWindow"
+    },
+    "auto_id": "clearButton",
+    "control_type": "Button"
+  },
+  "LocalGUISettingsDialog": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "PRQA::UI::GUI::Dialogs::LocalGUISettingsDialog"
+    }
+  },
+  "LocalGUISettingsDialog.Save_Button": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "PRQA::UI::GUI::Dialogs::LocalGUISettingsDialog"
+    },
+    "title": "Save",
+    "control_type": "Button"
+  },
+  "MainWindow.Admin_MenuItem": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "PRQA::UI::GUI::Workplace::MainWindow",
+      "title": "Perforce QAC Source Code Analysis 2026.4"
+    },
+    "title": "Admin",
+    "control_type": "MenuItem"
+  },
+  "MainWindow.File_based_Analysis_of_project_sample_mi_Button": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "PRQA::UI::GUI::Workplace::MainWindow"
+    },
+    "title": "File-based Analysis of project: \"sample_mixsource\"",
+    "control_type": "Button"
+  },
+  "MainWindow.Manage_GUI_Settings_MenuItem": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "PRQA::UI::GUI::Workplace::MainWindow"
+    },
+    "auto_id": "PRQA::UI::GUI::System::Application.MainWindow.menuBar.QAction.Admin.manageLocalGUISettings",
+    "control_type": "MenuItem"
+  },
+  "MainWindow.sample_inspect_c_ListItem": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "PRQA::UI::GUI::Workplace::MainWindow"
+    },
+    "title": "sample_inspect_c",
+    "control_type": "ListItem"
+  },
+  "MainWindow.sample_inspect_c_ListItem_2": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "PRQA::UI::GUI::Workplace::MainWindow",
+      "title": "Perforce QAC Source Code Analysis 2026.4"
+    },
+    "title": "sample_inspect_c",
+    "control_type": "ListItem"
+  },
+  "MainWindow.sample_mixsource_ListItem": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "PRQA::UI::GUI::Workplace::MainWindow"
+    },
+    "title": "sample_mixsource",
+    "control_type": "ListItem"
+  },
+  "QMessageBox.A_desktop_license_was_not_available_Func_Text": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "QMessageBox"
+    },
+    "auto_id": "PRQA::UI::GUI::System::Application.QMessageBox.qt_msgbox_label",
+    "control_type": "Text"
+  },
+  "QMessageBox.OK_Button": {
+    "window": {
+      "control_type": "Window",
+      "class_name": "QMessageBox"
+    },
+    "auto_id": "PRQA::UI::GUI::System::Application.QMessageBox.qt_msgbox_buttonbox.QPushButton",
+    "control_type": "Button"
+  },
+  "Shell_TrayWnd.Python_3_11_64_bit_1_running_window_Button": {
+    "window": {
+      "control_type": "Pane",
+      "class_name": "Shell_TrayWnd"
+    },
+    "auto_id": "Appid: {6D809377-6AF0-444B-8957-A3773F02200E}\\Python311\\python.exe",
+    "control_type": "Button"
+  },
+  "Window": {
+    "window": {
+      "control_type": "Window"
+    }
+  }
+}
