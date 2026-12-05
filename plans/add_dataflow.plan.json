@@ -1,0 +1,72 @@
+{
+  "test_title": "Add Dataflow to the analysis toolchain",
+  "fingerprint": "094f1b5810f47f31",
+  "model": "qwen3:8b",
+  "calls": [
+    {
+      "step": 1,
+      "skill": "launch_qagui",
+      "args": {}
+    },
+    {
+      "step": 1,
+      "skill": "open_project",
+      "args": {
+        "path": "${project}"
+      }
+    },
+    {
+      "step": 2,
+      "skill": "open_project_properties",
+      "args": {}
+    },
+    {
+      "step": 2,
+      "skill": "switch_properties_tab",
+      "args": {
+        "tab": "Analysis"
+      }
+    },
+    {
+      "step": 3,
+      "skill": "select_toolchain_view",
+      "args": {
+        "view": "Whole Project Components"
+      }
+    },
+    {
+      "step": 4,
+      "skill": "check_component_available",
+      "args": {
+        "component": "dataflow"
+      }
+    },
+    {
+      "step": 4,
+      "skill": "check_component_not_active",
+      "args": {
+        "component": "dataflow"
+      }
+    },
+    {
+      "step": 5,
+      "skill": "add_component",
+      "args": {
+        "component": "dataflow"
+      }
+    },
+    {
+      "step": 6,
+      "skill": "check_component_active",
+      "args": {
+        "component": "dataflow"
+      }
+    },
+    {
+      "step": 7,
+      "skill": "save_properties",
+      "args": {}
+    }
+  ],
+  "warnings": []
+}

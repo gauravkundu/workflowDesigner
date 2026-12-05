@@ -1,0 +1,52 @@
+{
+  "format": "qac-nl-function/1",
+  "name": "openGuiSettings",
+  "parameters": {},
+  "objects": {
+    "MainWindow.Admin_MenuItem": {
+      "window": {
+        "control_type": "Window",
+        "class_name": "PRQA::UI::GUI::Workplace::MainWindow",
+        "title": "Perforce QAC Source Code Analysis 2026.4"
+      },
+      "title": "Admin",
+      "control_type": "MenuItem"
+    },
+    "MainWindow.Manage_GUI_Settings_MenuItem": {
+      "window": {
+        "control_type": "Window",
+        "class_name": "PRQA::UI::GUI::Workplace::MainWindow"
+      },
+      "auto_id": "PRQA::UI::GUI::System::Application.MainWindow.menuBar.QAction.Admin.manageLocalGUISettings",
+      "control_type": "MenuItem"
+    }
+  },
+  "steps": [
+    {
+      "object": "MainWindow.Admin_MenuItem",
+      "action": "Click",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    },
+    {
+      "object": "MainWindow.Manage_GUI_Settings_MenuItem",
+      "action": "Click",
+      "op": "",
+      "value": "",
+      "ignore_case": false,
+      "store_as": "",
+      "timeout": 10.0,
+      "on_fail": "stop",
+      "enabled": true,
+      "note": "",
+      "expected": ""
+    }
+  ]
+}
